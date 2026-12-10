@@ -1,0 +1,1 @@
+makoctl list|jq '.data|.[]|length'

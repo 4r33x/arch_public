@@ -1,0 +1,6 @@
+eww update BTEXX=false
+sleep 0.3
+eww update BTEX=false
+sleep 0.1
+eww update BTBSHOW=false
+sh widgets/bin/bt.sh upd

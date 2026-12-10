@@ -1,0 +1,42 @@
+.wifibutton{
+	color: $textcol
+}
+.wifibutton-active{
+	color: $main1
+}
+.wifi_section_box {
+	padding: 0px 8px 0px 8px;
+}
+.wifi-power{
+	padding: 0px 0px 0px 2px;
+}
+.wifi-arrows{
+	padding: 0px 0px 0px 0px;
+}
+.wifi-ssid{
+	padding: 0px 0px 0px 0px;
+}
+.wifi_section_box{
+	background-color:$bg1;
+}
+.scroll-narrow{
+	background-color:$bg1;
+	min-height: 100px;   
+	min-width: 180px;   
+}
+.connect {
+	color: $textcol;
+	padding: 0px 0px 0px 0px;
+	
+}
+.connected {
+	color: $main1;
+	padding: 0px 0px 0px 0px;
+	
+}
+.sec {
+	color: $main2;
+}
+.sec-bad {
+	color: $textcol;
+}

@@ -1,0 +1,15 @@
+
+(deflisten VPNSTATUS :initial 'false'
+  `widgets/vpn/vpn-status`)
+(defwidget vpn[] 	
+	(overlay 	
+		(box :class "vpnbox" :valign "start" :orientation "h" :spacing 6  :space-evenly "false" 
+			(label :class {VPNSTATUS ? "vpnactive" : "vpninactive"} :halign "start" :wrap "false" :text "󰖂 ")
+			(label :class "arrow-up" :halign "start" :wrap "false" :text "")
+			(label :class "arrow-up" :text " ${VPNSTATUS ? round(EWW_NET?.tun0.NET_UP/(1024),2) :""}")
+			(label :class "arrow-dn" :halign "start" :wrap "false" :text "")
+			(label :class "arrow-dn" :text " ${VPNSTATUS ? round(EWW_NET?.tun0.NET_DOWN/(1024),2) :""}")
+		)
+		(button :class "vpn-button" :timeout 4000 :onclick "sh widgets/vpn/vpn")
+	)
+)

@@ -1,0 +1,2 @@
+paru -Syu
+rustup up

@@ -1,0 +1,24 @@
+(defpoll TIME :interval "2s" "date +\"%I:%M %p\"")
+(defpoll DATE :interval "1m" "date +\"%A, %B %d\"")
+(defvar DATETIMEB false)
+(defwidget datetime[]
+	(eventbox  :onclick "fish scripts/reverse.fish DATETIMEB" :onhoverlost "eww update DATETIMEB=false" :hexpand "false" :vexpand "false"  	
+	(box :spacing 0 :space-evenly "false" :orientation "v"
+		(box :class "clockbox"  :orientation "h" :spacing 2 :space-evenly "false"
+			(label :class "time" :halign "end"    :text TIME)
+			(label :class "date" :halign "start"  :text DATE)
+		)
+		
+		(revealer :transition "slideup" :reveal DATETIMEB
+		
+			(calendar :class "calendar" 
+			:day 26
+			:show-details true
+			:show-heading true
+			:show-week-numbers true
+			)
+		)
+	
+	)
+	)
+)

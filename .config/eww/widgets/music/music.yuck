@@ -1,0 +1,21 @@
+(defpoll MUSICST :interval "1s" `fish widgets/music/music_status.fish`)
+(defpoll SONG   :interval "1s" `fish widgets/music/music_name`)
+
+(defwidget music[] 	
+	(eventbox :onclick ""
+		(box :orientation "v" :valign "start" :spacing 0 :space-evenly "false" 
+			(box :class "music" :orientation "h" :valign "start" :spacing 0 :space-evenly "false" :halign "center"
+				(eventbox :onclick "fish widgets/music/music_ctl.fish Previous" :onhover ""
+					(label :class "music-button" :halign "center" :wrap "false"  :text "󰒮")
+				)
+				(eventbox :onclick "fish widgets/music/music_ctl.fish PlayPause" :onhover ""
+					(label :class "music-button"  :text "${MUSICST=="Playing" ? "" : "󰐊"}")
+				)
+				(eventbox :onclick "fish widgets/music/music_ctl.fish Next" :onhover ""
+					(label :class "music-button"    :text "󰒭")
+				)
+				(label :class "songtitle"  :halign "center"  :text SONG :limit-width 32)
+			)
+		)
+	)
+)

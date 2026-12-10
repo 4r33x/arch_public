@@ -1,0 +1,12 @@
+#!/bin/python
+
+import imaplib
+import os
+
+if not (os.getenv("EWW_MAIL_USER") and os.getenv("EWW_MAIL_PASSWORD")):
+    print(0)
+    raise SystemExit
+obj = imaplib.IMAP4_SSL('imap.gmail.com',993)
+obj.login(os.environ["EWW_MAIL_USER"], os.environ["EWW_MAIL_PASSWORD"])
+obj.select()
+print(len(obj.search(None, 'UnSeen')[1][0].split()))

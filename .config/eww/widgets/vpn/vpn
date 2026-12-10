@@ -1,0 +1,10 @@
+#!/bin/sh
+if [ -z "${EWW_VPN_CONNECTION:-}" ]; then
+    notify-send "Set EWW_VPN_CONNECTION to your NetworkManager connection name."
+    exit 0
+fi
+if LC_ALL=C nmcli -g GENERAL.STATE connection show id "$EWW_VPN_CONNECTION" | grep -qx activated; then
+    nmcli connection down id "$EWW_VPN_CONNECTION"
+else
+    nmcli connection up id "$EWW_VPN_CONNECTION"
+fi

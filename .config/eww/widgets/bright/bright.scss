@@ -1,0 +1,48 @@
+.bright_bar, scale trough {
+	background-color: $bg1;
+	min-width: 12px;
+}
+.bright_bar scale trough highlight {
+	background-color: #ffffff;
+	min-width: 12px;
+	padding: 0px 6px 0px 0px;
+	
+}
+.temp_bar, scale trough {
+	background-color: $bg1;
+	min-width: 12px;
+}
+.temp_bar scale trough highlight {
+	background-color: #ffbe5d;
+	min-width: 12px;
+	padding: 0px 6px 0px 0px;
+	
+}
+.gamma_bar, scale trough {
+	background-color: $bg1;
+	min-width: 12px;
+}
+.gamma_bar scale trough highlight {
+	background-color: #ffffff;
+	min-width: 12px;
+	padding: 0px 6px 0px 0px;
+	
+}
+
+.icontemp {
+	background-color: $bg1;
+	font-family: 'JetBrains Mono Nerd Font';
+	font-size : $fs;
+	color: #ffbe5d;
+	padding: 0px 8px 0px 4px;
+}
+.iconbright {
+	background-color: $bg1;
+	color: #ffffff;
+	padding: 0px 8px 0px 4px;
+}
+.icongamma {
+	background-color: $bg1;
+	color: #ffffff;
+	padding: 0px 4px 0px 4px;
+}

@@ -1,0 +1,24 @@
+.workspaces {
+	//margin : 0px 0px 0px 0px;
+	background-color: $bg1;
+	//border: 1px solid rgba(255, 255, 255, 0.1);
+	padding: 0px 2px 0px 2px;
+
+}
+.wslabel {
+	//margin : 0px 0px 0px 0px;
+	color: $textcol;
+    
+	//border: 1px solid rgba(255, 255, 255, 0.1);
+	padding: 0px 4px 0px 4px;
+
+}
+.wslabel.workspace-active {
+	color: $main1;
+}
+.wsbutton {
+	//margin : 0px 0px 0px 0px;
+	//border: 1px solid rgba(255, 255, 255, 0.1);
+	padding: 0px 4px 0px 4px;
+
+}

@@ -1,0 +1,11 @@
+background-color=#0000001A
+border-color=#FFABE7B3
+border-size=1
+width=256
+margin=4,32,8,4
+padding=2,2,2,2
+text-alignment=center
+border-radius=8
+layer=overlay
+font=Maple Mono NF 10
+#on-notify=exec makoctl menu tofi --prompt-text 'Choose Action: '

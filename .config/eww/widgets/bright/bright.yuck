@@ -1,0 +1,123 @@
+(defvar BRIGHB false)
+(defvar BRIGHEX false)
+(defvar BRIGHGAMMA false)
+(defvar BTEMP false)
+
+
+	
+(defwidget bright[] 
+	(box :spacing 0 :space-evenly "false" :orientation "v"
+		(eventbox :onhover "eww update BRIGHEX=true" :onhoverlost "eww update BRIGHB=false;eww update BTEMP=false;eww update BRIGHGAMMA=false;eww update BRIGHEX=false;" :hexpand "false" :vexpand "false"
+			(box :spacing 0 :space-evenly "false" :orientation "v"
+				(box :spacing 0 :space-evenly "false" :orientation "h"
+					(bright_icon)
+					(revealer  :transition "slideright" :reveal BRIGHEX
+						(box :spacing 0 :space-evenly "false" :orientation "h" 
+						(bright_temp)
+						(bright_gamma)
+						)
+					)
+				)
+				(revealer  :transition "slideleft" :reveal BRIGHEX
+				(box :spacing 0 :space-evenly "false" :orientation "h"
+					(bright_main)
+					(temp_slide)
+					(gamma_slide)
+				)
+				)
+			)	
+		)
+
+
+	)	
+)
+
+
+(defwidget bright_icon[]
+	(eventbox  :onrightclick "busctl --user set-property rs.wl-gammarelay / rs.wl.gammarelay Brightness d 1.0" 
+			   :onclick "fish scripts/reverse.fish BRIGHB"  :hexpand "false" :vexpand "false" :halign "start"
+		(label :class "iconbright" :text "" :halign "start")
+
+	)
+)
+
+(defwidget bright_temp[]
+	(eventbox
+		:onrightclick "busctl --user set-property rs.wl-gammarelay / rs.wl.gammarelay Temperature q 6500"  
+		:onclick "fish scripts/reverse.fish BTEMP"  :hexpand "false" :vexpand "false" :halign "start"
+		(label :class "icontemp" :text "" :halign "start")
+
+	)
+)
+
+(defwidget bright_gamma[]
+	(eventbox  
+		:onrightclick "busctl --user set-property rs.wl-gammarelay / rs.wl.gammarelay Gamma d 1.0"
+		:onclick "fish scripts/reverse.fish BRIGHGAMMA"  :hexpand "false" :vexpand "false" :halign "start"
+		(label :class "icongamma" :text "󱃮" :halign "start")
+
+	)
+)
+
+
+(defwidget bright_main[]  
+	(eventbox :onhoverlost "eww update BRIGHB=false"  :hexpand "false" :vexpand "false" :halign "start"
+	(revealer :class "bright_bar" :transition "slideup" :reveal BRIGHB  :halign "start"
+		(transform :translate-x 0
+		(scale 
+			:valign "center"
+			:halign "start"
+			:value 50
+			:height 100
+			:orientation "v"
+			:flipped false
+			:hexpand "false"
+			:max 100
+			:min 0
+			:onchange "fish widgets/bright/bright.fish {}"
+		)
+		)
+	)
+)
+)
+(defwidget temp_slide[]  
+	(eventbox :onhoverlost "eww update BTEMP=false"  :hexpand "false" :vexpand "false" :halign "start"
+	(revealer :class "temp_bar" :transition "slidedown" :reveal BTEMP  :halign "start"
+		(transform :translate-x 0
+		(scale  
+			:valign "center"
+			:halign "start"
+			:value 65
+			:height 100
+			:orientation "v"
+			:flipped false
+			:hexpand "false"
+			:max 100
+			:min 10
+			:onchange "fish widgets/bright/temp.fish {}"
+		)
+		)
+	)
+	)
+)
+(defwidget gamma_slide[]  
+	(eventbox :onhoverlost "eww update BRIGHGAMMA=false" :hexpand "false" :vexpand "false" :halign "start"
+	(revealer :class "gamma_bar" :transition "slidedown" :reveal BRIGHGAMMA  :halign "start"
+		(transform :translate-x 0
+		(scale  
+			:valign "center"
+			:halign "start"
+			:value 100
+			:height 100
+			:orientation "v"
+			:flipped false
+			:hexpand "false"
+			:max 500
+			:min 10
+			:onchange "fish widgets/bright/gamma.fish {}"
+		)
+		)
+	)
+	)
+)
+

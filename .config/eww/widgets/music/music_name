@@ -1,0 +1,13 @@
+set NAME $(dbus-send --session --dest=org.freedesktop.DBus --type=method_call --print-reply /org/freedesktop/DBus org.freedesktop.DBus.ListNames | grep org.mpris.MediaPlayer2. |  awk '{print $2}' | tr --delete \")
+
+set ART $(dbus-send --print-reply --dest={$NAME} \
+                 /org/mpris/MediaPlayer2 org.freedesktop.DBus.Properties.Get \
+                 string:'org.mpris.MediaPlayer2.Player' \
+                 string:'Metadata' | grep artist -A2 | tail -n 1 | awk '{$1=""; print}')
+set TITLE $(dbus-send --print-reply --dest={$NAME} \
+                 /org/mpris/MediaPlayer2 org.freedesktop.DBus.Properties.Get \
+                 string:'org.mpris.MediaPlayer2.Player' \
+                 string:'Metadata' | awk '/title/{getline;$1=$2=""; print}')
+echo $ART$TITLE | tr --delete \"
+
+                 

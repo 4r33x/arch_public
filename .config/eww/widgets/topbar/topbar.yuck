@@ -1,0 +1,48 @@
+
+(include "widgets/wifi/wifi-light.yuck")
+; (include "widgets/vpn/vpn.yuck")
+(include "widgets/bright/bright.yuck")
+(include "widgets/sound/sound.yuck")
+(include "widgets/cpu/cpu.yuck")
+(include "widgets/ram/ram.yuck")
+(include "widgets/disk/disk.yuck")
+(include "widgets/datetime/datetime.yuck")
+(include "widgets/bt/bt.yuck")
+(include "widgets/screencast/screencast.yuck")
+(include "widgets/wifi/wifi.yuck")
+(include "widgets/workspaces/ws.yuck")
+(include "widgets/music/music.yuck")
+
+
+(defwidget topbar [] 
+	(centerbox
+		(box :class "dockboxleft"  :halign "end" :valign "start" :spacing 0 :space-evenly "false" :orientation "h"
+			(tray)
+			(workspaces :valign "start")
+			(screenshot)
+			(screencast)
+            (sound 	:valign "start")
+			(cpu 	:valign "start")
+			(disk 	:valign "start")
+			(ram 	:valign "start")
+			(bright :valign "start")
+			
+	
+		)
+		(box :class "dockboxcenter" :halign "end" :valign "start" :spacing 0 :space-evenly "false" :orientation "h"
+			(datetime)
+			(music  :valign "start")
+		)
+		(box :class "dockboxright" :halign "fill" :valign "start" :spacing 0 :space-evenly "false"  :orientation "h"
+			
+			;(wifi :valign "start")
+			(wifi_section)
+			;(vpn :valign "start") 
+			(bt :valign "start")
+			
+			
+				
+		)	
+	)
+
+)

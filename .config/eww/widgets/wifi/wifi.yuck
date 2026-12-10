@@ -1,0 +1,126 @@
+(defvar WIFIEX false)
+(defvar WIFIEXX false)
+(defvar WIFIEXXX false)
+(defvar wlans "[]")
+(defvar wlan_power false)
+(defvar wifi_search false)
+(deflisten wifi_status "widgets/bin/wlan.sh listen")
+(defvar wifi_password_reveal false)
+(defvar wifi_connect_ssid "")
+(defvar wifi_passwd "")
+(defvar hide_wifi_passwd true)
+(defvar empty "")
+(defvar wifi_show_qr false)
+(defvar wifi_connect_error false)
+(defvar wifi_connect_error_reason "")
+
+(defvar wifi_connecting false)
+
+(defvar wifi_edit_menu false)
+
+(defwidget wifi_section []
+    (box :visible "true"  :hexpand false :orientation "h" :space-evenly false :spacing 0
+        (box :space-evenly false :class "sidebar" :visible {wlan_power} :orientation "h" 
+            (wifi-bar)
+        )
+        
+        (box :class "wifi_section_box" :visible "${!wlan_power}" :hexpand true :vexpand true  :orientation "h" :space-evenly false :valign "center"
+            (overlay
+            (label :class "heading" :text "Wifi is NULL ${round(EWW_TEMPS.IWLWIFI_1_TEMP1,0)}󰔄")
+            (button :class "button-active" :timeout "16s" :onclick "widgets/bin/wlan.sh toggle; sleep 1; widgets/bin/wlan.sh update")
+            )
+        )
+    )
+)
+
+(defwidget wifis []
+    (box :space-evenly false :halign "start"  :valign "start" :vexpand "true" :hexpand "true"
+    (scroll :vscroll true :class "scroll-narrow" :halign "start"  :valign "start" :vexpand "true" :hexpand "true"
+            (box :orientation "v" :space-evenly false
+                (for wifi in wlans
+                    (box :class "card" :orientation "h" :space-evenly false :spacing 8
+                        (circular-progress :value "${wifi.strength?: 0}" :thickness 6 :class "circle" :tooltip "${wifi.strength}%")
+                        (overlay
+                            (label :class 'connect${wifi.ssid == wifi_status.ssid ? "ed" : ""}' :text "${wifi.ssid}" :limit-width 14 :show-truncated false)
+                            (button :class "button${wifi.ssid == wifi_status.ssid ? "-active" : ""}" :timeout "256s" 
+                                    :onclick '${wifi.password ? "widgets/bin/wlan.sh connect '${wifi.ssid}' try|| ${EWW_CMD} update wifi_password_reveal=true wifi_connect_ssid=${wifi.ssid}": "widgets/bin/wlan.sh connect ${wifi.ssid} false"}' )
+                        )
+                        
+                        (label :class 'sec${wifi.password ? "" : "-bad"}' :text '${wifi.password ? "󰒘 ${wifi.security}" : "󰦞 "}')
+
+                    )
+                        
+                )
+            )
+    )
+    )
+)
+(defwidget wifi-bar [] 
+(eventbox :onhover "eww update WIFIEX=true"   :onhoverlost "sh widgets/wifi/close_bar&"    :vexpand "false"
+          :onclick "sh widgets/wifi/wifi-gui" :onrightclick "fish widgets/wifi/open_bar&"  :hexpand "false"
+          :timeout "16s" 
+(box :orientation "v" :space-evenly false :spacing 2
+    (box :class "wifi_section_box" :orientation "h" :space-evenly false :spacing 2 :valign "start"
+        (box  :class "wifi-ssid" :orientation "h" :space-evenly false :spacing 4
+            (circular-progress :value "${wifi_status.strength?: 0}" :thickness 4 :class 'connect${wifi_status.strength!="null" ? "ed" : ""}') 
+            (label :text '${round(EWW_TEMPS.IWLWIFI_1_TEMP1,0)}󰔄 ${wifi_status.ssid?: "󰤭  No Network"}' :limit-width 16)
+        )
+        (revealer :transition "slideright" :reveal WIFIEX
+        (box :space-evenly false :spacing 2
+        (box :class "wifi-power" :orientation "h" :space-evenly false :spacing 2
+            (button :timeout "256s" :onclick "widgets/bin/wlan.sh toggle&&sleep 1&&widgets/bin/wlan.sh upd"  " ")
+            (button :timeout "256s" :onclick "widgets/bin/wlan.sh upd;eww update WIFIEXX=true" "${wifi_search ? " " : "󰑓 "}")
+        )
+        (box :visible {wifi_status.ssid != ""} :orientation "h"
+                (button :timeout "128s" :class "button" :onclick "widgets/bin/wlan.sh qr & disown" " ")
+                (button :class "button" :onclick "nmcli connection down '${wifi_connect_ssid}'; widgets/bin/wlan.sh upd" 
+                :timeout "128s" :visible wifi_connecting "󱚼 ")
+                (button :class "button-error" :onclick "nmcli connection down ${wifi_status.ssid}; widgets/bin/wlan.sh upd" 
+                :timeout "128s" :visible {wifi_status.ssid != ""} "󰤭 ")
+        )
+        ))
+        ;;;;;ifstat
+        (box :class "wifi-arrows" :halign "start" :orientation "h" :spacing 4  :space-evenly "false" 
+            (label :class "arrow-up" :halign "start" :wrap "false" :text "")
+            (label :class "arrow-up" :text " ${round(EWW_NET.wlan0.NET_UP*8/(1024*1024),2)}")
+            (label :class "arrow-dn" :halign "start" :wrap "false" :text "")
+            (label :class "arrow-dn" :text " ${round(EWW_NET.wlan0.NET_DOWN*8/(1024*1024),2)}")
+        )
+	    
+        
+    )
+    (box :visible WIFIEXX :halign "center" :orientation "v" :spacing 0  :space-evenly "false"
+        (revealer :transition "slideright" :reveal WIFIEXXX
+            (wifis)
+        )
+    )
+)))
+
+(defwidget wifi-password [] 
+
+    (box :orientation "h" :space-evenly false :visible "${wifi_password_reveal && wlan_power}"
+    (box :space-evenly false :class "padding_box" :orientation "v" :vexpand true
+        (box :class "card" :orientation "v" :space-evenly false
+            (box :class "padding_box" :space-evenly false :orientation "v"
+                (label :class "title" :text "Password for: ${wifi_connect_ssid}" :limit-width 19)
+                (input :timeout "128s" :onchange "${EWW_CMD} update wifi_passwd='{}'" :onaccept "widgets/bin/wlan.sh connect '${wifi_connect_ssid}' true '${wifi_passwd}'& disown" :password hide_wifi_passwd :class "input" :value wifi_passwd)
+                (box :space-evenly false :orientation "v" :visible wifi_connect_error
+                        (scroll :style 'min-height: 10rem;'
+                        (box :orientation "v" :space-evenly false (box :class "err-box" :hexpand true :space-evenly false :orientation "v"
+                                (label :class "text-np" :wrap true :justify "left" :markup "<b>Failed to connect to ${wifi_connect_ssid}</b>:
+${wifi_connect_error_reason}")
+                            ))
+                        )
+                )
+            )
+            (box :class "card_footer" :space-evenly false :halign "center" :hexpand true
+                (button :onclick "${EWW_CMD} update hide_wifi_passwd=${!hide_wifi_passwd}" :class "button${hide_wifi_passwd? "" : "-active"}" "${hide_wifi_passwd ? "󰈉" : "󰈈"}")
+                (button :timeout "16s" :onclick "${EWW_CMD} update wifi_passwd=''&&${EWW_CMD} update wifi_password_reveal=false" :class "button" "Cancel")
+                (button :timeout "16s" :onclick "widgets/bin/wlan.sh connect '${wifi_connect_ssid}' true '${wifi_passwd}'& disown" :class "button-active" "Connect")
+            )
+        )
+    )
+
+)
+
+)

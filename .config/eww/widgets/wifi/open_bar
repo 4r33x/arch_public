@@ -1,0 +1,12 @@
+set change $(eww get WIFIEXX)
+
+if test $change = "false"
+    eww update WIFIEXX=true    
+    sleep 0.2
+    sh widgets/bin/wlan.sh upd
+    eww update WIFIEXXX=true
+else
+    eww update WIFIEXXX=false
+    sleep 0.2
+    eww update WIFIEXX=false
+end

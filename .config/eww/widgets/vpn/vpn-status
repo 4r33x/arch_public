@@ -1,0 +1,14 @@
+#!/bin/sh
+if [ -z "${EWW_VPN_CONNECTION:-}" ]; then
+    echo false
+    exit 0
+fi
+status() {
+    if LC_ALL=C nmcli -g GENERAL.STATE connection show id "$EWW_VPN_CONNECTION" | grep -qx activated; then
+        echo true
+    else
+        echo false
+    fi
+}
+status
+nmcli monitor | while IFS= read -r event; do status; done

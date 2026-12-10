@@ -1,0 +1,5 @@
+(defwidget cpu[] 	
+	(box  :orientation "v" :spacing 5 :space-evenly "false"
+		(label :class "cpubox" :halign "center"   :wrap "false"  :text " ${round(EWW_CPU.avg, 0)}% ${round(EWW_TEMPS.AMDGPU_EDGE,0)}󰔄")
+	)
+)

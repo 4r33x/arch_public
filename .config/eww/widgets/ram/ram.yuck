@@ -1,0 +1,8 @@
+(defwidget ram[] 	
+	(box  :orientation "h" :spacing 5 :space-evenly "false"  :class "ram" :valign "start"
+		(label
+		:halign "center"  
+		; :text "${round(EWW_RAM.used_mem*100/EWW_RAM.total_mem,0)}%")
+		:text "󰯉 ${round(EWW_RAM.used_mem*100/EWW_RAM.total_mem,0)}% ${round(EWW_RAM.used_mem/(1024*1024),0)}MB")
+	)
+)

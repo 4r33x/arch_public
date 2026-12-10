@@ -1,0 +1,238 @@
+// Zed settings
+//
+// For information on how to configure Zed, see the Zed
+// documentation: https://zed.dev/docs/configuring-zed
+//
+// To see all of Zed's default settings without changing your
+// custom settings, run `zed: open default settings` from the
+// command palette (cmd-shift-p / ctrl-shift-p)
+{
+  "proxy": "",
+  "diff_view_style": "unified",
+  "cli_default_open_behavior": "existing_window",
+  "outline_panel": {
+    "dock": "left",
+  },
+  "collaboration_panel": {
+    "dock": "left",
+  },
+  "agent_servers": {
+    "codex-acp": {
+      "default_config_options": {
+        "mode": "agent",
+        "model": "gpt-6.2-sol",
+        "reasoning_effort": "high"
+      },
+      "type": "registry"
+    }
+  },
+  "agent": {
+    "auto_compact": {
+      "enabled": false
+    },
+    "show_turn_stats": true,
+    "cancel_generation_on_terminal_stop": false,
+    "thinking_display": "preview",
+    "dock": "right",
+    "default_profile": "ask",
+
+    "tool_permissions": {
+      "tools": {
+        "fetch": {
+          "default": "confirm",
+          "always_allow": [
+            { "pattern": "docs\\.rs" },
+            { "pattern": "github\\.com" },
+          ],
+          //"always_deny": [{ "pattern": "internal\\.company\\.com" }]
+        },
+      },
+    },
+  },
+
+  "disable_ai": false,
+  "telemetry": {
+    "diagnostics": false,
+    "metrics": false,
+  },
+  "edit_predictions": {
+    "allow_data_collection": "no",
+    "provider": "none",
+  },
+
+  "lsp": {
+    "rust-analyzer": {
+      "settings": {},
+
+      "initialization_options": {
+        "server": {
+          "extraEnv": {
+            "RUSTUP_TOOLCHAIN": "nightly",
+          },
+        },
+        "rustfmt": {
+          "extraArgs": ["+nightly"],
+        },
+        "cargo": {
+          //"features": "all",
+          // do not do this
+          // "extraArgs": ["+nightly"],
+        },
+        "check": {
+          "command": "clippy", // rust-analyzer.check.command (default: "check")
+          // "overrideCommand": [
+          //   "cargo",
+          //   "+nightly",
+          //   "clippy",
+          //   "--message-format=json",
+          // ],
+        },
+        "imports": {
+          "preferNoStd": true,
+        },
+        "inlayHints": {
+          "maxLength": null,
+          "lifetimeElisionHints": {
+            "enable": "skip_trivial",
+            "useParameterNames": true,
+          },
+          "closureReturnTypeHints": {
+            "enable": "always",
+          },
+        },
+      },
+    },
+  },
+  "buffer_font_weight": 400.0,
+
+  "file_finder": {
+    "file_icons": true,
+  },
+  "git": {
+    "inline_blame": {
+      "enabled": false,
+    },
+  },
+  "git_panel": {
+    "tree_view": true,
+    "button": true,
+    "dock": "right",
+    "default_width": 400,
+    "status_style": "icon",
+    "fallback_branch_name": "main",
+    "collapse_untracked_diff": false,
+    "scrollbar": {
+      "show": null,
+    },
+  },
+  "languages": {
+    "TOML": {
+      "format_on_save": "off",
+    },
+  },
+  "search": {
+    "button": false,
+    "whole_word": false,
+    "case_sensitive": false,
+    "include_ignored": false,
+    "regex": false,
+    "center_on_match": true,
+  },
+
+  "colorize_brackets": true,
+  "hover_popover_delay": 200,
+  "fast_scroll_sensitivity": 4.0,
+  "buffer_line_height": {
+    "custom": 2,
+  },
+  "use_system_prompts": false,
+  "use_system_path_prompts": false,
+  "icon_theme": "Zed (Default)",
+  "theme": {
+    "mode": "dark",
+    "light": "One Light",
+    "dark": "Dracula For Rust",
+  },
+  "theme_overrides": {
+    "Dracula For Rust": {
+      "scrollbar.thumb.background": "#50fa7b33",
+    },
+  },
+  "ui_font_family": "Maple Mono NF",
+  "buffer_font_family": "Maple Mono NF",
+  "buffer_font_features": {
+    "calt": true,
+    "liga": true,
+  },
+  "ui_font_size": 16.0,
+  "buffer_font_size": 14.0,
+
+  "scroll_sensitivity": 2.0,
+  ///
+  "project_panel": {
+    "button": false,
+    "entry_spacing": "standard",
+    "default_width": 400.0,
+    "dock": "right",
+    "show_diagnostics": "all",
+    "file_icons": false, // Show/hide file icons
+    "folder_icons": true, // Show/hide folder icons
+    "git_status": true, // Indicate new/updated files"
+    "sort_mode": "mixed",
+  },
+  "inlay_hints": {
+    "enabled": true,
+  },
+
+  "terminal": {
+    "alternate_scroll": "off",
+    "blinking": "on",
+    "copy_on_select": true,
+    "keep_selection_on_copy": true,
+    "dock": "bottom",
+    "default_width": 640,
+    "default_height": 320,
+    "detect_venv": {
+      "on": {
+        "directories": [".env", "env", ".venv", "venv"],
+        "activate_script": "default",
+      },
+    },
+    "env": {},
+    "line_height": "comfortable",
+    "minimum_contrast": 45,
+    "option_as_meta": false,
+    "button": true,
+    "shell": {
+      "with_arguments": {
+        "program": "fish",
+        "args": [],
+      },
+    },
+    "toolbar": {
+      "breadcrumbs": false,
+    },
+    "working_directory": "current_project_directory",
+    "scrollbar": {
+      "show": null,
+    },
+  },
+
+  "diagnostics": {
+    "inline": {
+      "enabled": true,
+      "update_debounce_ms": 150,
+      "padding": 4,
+      "min_column": 0,
+      "max_severity": null,
+    },
+  },
+  "tabs": {
+    "git_status": true, // Color to show git status
+    "close_position": "right", // Close button position (left, right, hidden)
+    "show_close_button": "hover", // Close button shown (hover, always, hidden)
+    "file_icons": true, // Icon showing file type
+    // Show diagnostics in file icon (off, errors, all). Requires file_icons=true
+    "show_diagnostics": "all",
+  },
+}

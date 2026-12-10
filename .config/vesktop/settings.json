@@ -1,0 +1,14 @@
+{
+    "discordBranch": "stable",
+    "splashColor": "rgb(239, 239, 241)",
+    "splashBackground": "rgb(18, 18, 20)",
+    "disableMinSize": true,
+    "staticTitle": true,
+    "minimizeToTray": true,
+    "enableMenu": true,
+    "spellCheckLanguages": [
+        "en-US",
+        "en"
+    ],
+    "arRPC": false
+}

@@ -1,0 +1,18 @@
+;; Network
+(defpoll WIFIICON :interval "10s" `sh widgets/wifi/check-network --icon`)
+(defpoll NETSTAT :interval "10s" `sh widgets/wifi/check-network --stat`)
+;(defpoll wifi_status :interval "10s"  "widgets/bin/wlan.sh listen")
+(defwidget wifi[]
+	(eventbox :onclick "sh widgets/wifi/wifi-gui" :onrightclick "fish widgets/bt/btw.fish" 
+	(box :class "wifibox" :halign "start" :orientation "v" :spacing 6  :space-evenly "false" 
+	(box :halign "start" :orientation "h" :spacing 6  :space-evenly "false" 
+		;(box :style "background-image: url('${WIFIICON}');" :class "trayicon")
+		(label :class "ssid" :halign "start" :wrap "false" :text "  ${NETSTAT}")
+		(label :class "arrow-up" :halign "start" :wrap "false" :text "")
+		(label :class "arrow-up" :text " ${round(EWW_NET.wlp2s0.NET_UP*8/(1024*1024*2),2)}")
+		(label :class "arrow-dn" :halign "start" :wrap "false" :text "")
+		(label :class "arrow-dn" :text " ${round(EWW_NET.wlp2s0.NET_DOWN*8/(1024*1024*2),2)}")
+	)
+	)
+	)
+)

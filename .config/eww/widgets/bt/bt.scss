@@ -1,0 +1,102 @@
+.devname {
+	color: $textcol;
+	font-size : $fs;
+	font-weight : $fw;
+}
+.devname-active {
+	color: $main1;
+	font-size : $fs;
+	font-weight : $fw;
+}
+.btw_box {
+    background-color: $bg1;
+    padding: 4px 4px 4px 4px;
+}
+.btw_device_box {
+    padding: 4px 4px 4px 4px;
+}
+.bt_box {
+    background-color: $bg1;
+    padding: 0px 4px 0px 4px;
+}
+.bt_mob_icon {
+	padding: 0px 0px 0px 4px;
+}
+.bt_perc-b{
+	color: $main1;
+	
+}
+.bt_perc-g{
+	color: $main2;
+}
+
+
+.bt_bar, scale trough {
+	background-color: $bg1;
+	//min-width: 16px;
+}
+.bt_bar scale trough highlight {
+	background-color: $main1;
+	//min-height: 16px;	
+}
+.bt_icont {
+    color: $main1;
+}
+.bt_iconf {
+    color: $textcol;
+}
+
+.button {
+	color: $main1;
+}
+.button-active {
+	color: $main1;
+}
+
+.bbutton_vf  {
+    padding: 0px 0px 0px 4px;
+    font-family: $font;
+	color: $textcol;
+	font-size : $fs;
+	font-weight : $fw;
+}
+.bbutton_vt {
+    padding: 0px 0px 0px 4px;
+    font-family: $font;
+	color: $main1;
+	font-size : $fs;
+	font-weight : $fw;
+}
+
+.bbutton_cf  {
+    padding: 0px 4px 0px 4px;
+    font-family: $font;
+	color: $textcol;
+	font-size : $fs;
+	font-weight : $fw;
+}
+.bbutton_ct {
+    padding: 0px 4px 0px 4px;
+    font-family: $font;
+	color: $main1;
+	font-size : $fs;
+	font-weight : $fw;
+}
+
+
+
+.bbutton_sf  {
+    padding: 0px 0px 0px 8px;
+    font-family: $font;
+	color: $textcol;
+	font-size : $fs;
+	font-weight : $fw;
+}
+.bbutton_st {
+    padding: 0px 0px 0px 8px;
+    font-family: $font;
+	color: $main1;
+	font-size : $fs;
+	font-weight : $fw;
+}
+

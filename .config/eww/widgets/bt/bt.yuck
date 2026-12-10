@@ -1,0 +1,203 @@
+(include "widgets/widgets.yuck")
+
+(defvar BBT false)
+(defvar BTEX false)
+(defvar BTEXX false)
+
+(defvar bt_status '{}')
+(defvar bt_devices '[]')
+(defvar bt_connected '[]')
+(defvar bt_edit_device '')
+(defvar bt_search false)
+
+
+(defvar bt_battery_icons '[
+"󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"
+]' )
+
+
+(defvar bt_icons '{
+    "audio-headset":"scalable/devices/audio-headphones.svg",
+    "phone":"scalable/devices/phone.svg",
+    "audio-card":"scalable/devices/audio-speakers.svg",
+    "computer":"scalable/devices/computer.svg",
+    "input-gaming":"scalable/devices/input-gaming.svg",
+    "input-keyboard":"scalable/devices/input-keyboard.svg",
+    "input-mouse":"scalable/devices/input-mouse.svg",
+    "fallback":"scalable/devices/bluetooth.svg"
+}')
+; (defvar icon_size '[64, 64]')
+; (defvar icon_theme "/usr/share/icons/Tela")
+; (defwidget icon [name ?class]
+;     (image :path "${icon_theme}/${name}" :image-width "${icon_size[0]}" :image-height "${icon_size[1]}" :class "${class ?: ""}")
+; )
+
+
+
+
+; (defwidget bt_i []
+;     (box  :class "section_box" :hexpand true :space-evenly false 
+;         (box :orientation "h" :space-evenly false :class "sidebar" :visible {bt_status.power}
+;             (box :space-evenly false :class "padding_box" :orientation "v"
+;                 (scroll :vscroll true :class "scroll-short" :vexpand true
+;                     (box :orientation "v" :space-evenly false :spacing 8
+;                         (for dev in bt_connected
+;                             (box :space-evenly false :orientation "v" :class "card" 
+;                                 (box :class "padding_box" :space-evenly false :orientation "v"
+;                                     (label :text "${dev.name}" :class "card-label" :limit-width 12 :tooltip "${dev.name}")
+;                                     (box 
+;                                         ;(icon :name "${bt_icons[dev.icon?:"fallback"]}")
+;                                         (circular-progress :value {dev.battery} :thickness 6 :class "bat_circle-${dev.battery < 20 ? "critical" :
+;                                         (dev.battery < 40 ? "low" : (dev.battery < 80 ? "medium" : "high") )}" :tooltip "${dev.battery}%" :visible {dev.hasBattery}
+;                                             (label  :text "${bt_battery_icons[(dev.battery - dev.battery % 10) /10]}")
+;                                         )
+;                                     )
+;                                 )
+;                                 (box :class "card_footer"
+;                                     (button :class "button${dev.connected ? "-active" : ""}" :timeout "16s" :onclick "${dev.connected ? "bluetoothctl disconnect ${dev.mac}" : "bluetoothctl connect ${dev.mac}"}&&widgets/bin/bt.sh upd" :tooltip "Connected" "󰂱    Connected")
+;                                 )
+;                             )
+;                         )            
+;                     )   
+;                 )
+;             )
+;             (separator)
+;             (btbuttons)
+;             (btdevices)
+;             ;; (label :class "title" :text '${arraylength(bt_connected)} connected device${arraylength(bt_connected) == 1 ? "" : "s"}')
+;         )
+;         (scroll :vscroll true :class "scroll-huge" :visible true :vexpand true 
+            
+;         )
+;         (box :visible '${!bt_status.power}' :hexpand true :vexpand true :class "padding_box" :orientation "v" :space-evenly false :valign "center"
+;             (box :class "padding_box"
+;                 ;(icon_background :name "32/status/dialog-error.svg")
+;             )
+;             (label :class "heading" :text "Bluetooth is either turned off or not available")
+;             (box :space-evenly false :halign "center"
+;                 (button :class "button-active" :timeout "16s" :onclick "widgets/bin/bt.sh toggle power&&widgets/bin/bt.sh upd"              "    Turn Bluetooth On")
+;             )
+;         )
+
+;     )
+; )
+
+(defwindow btwindow
+	:monitor 0
+	:geometry (geometry :x "64%"
+						:y "24px"
+
+						:anchor "top left")
+           :stacking "fg"
+		   :namespace "eww-blur"
+		   :wm-ignore false
+		   :exclusive false
+
+            (bt_ii) 
+            
+            
+)
+(defwidget bt_ii[] 
+    (box :orientation "h"
+        (btdevices)  
+    )
+)
+(defvar BTBSHOW false)
+
+(defwidget bt []
+(eventbox :onmiddleclick "overskride &"
+    (box  :hexpand "false" :vexpand "false" :orientation "h" :valign "start" :halign "center"
+            (eventbox  :onrightclick "fish widgets/bt/bt-open& disown" 
+                       :onhover {bt_status.power ? "widgets/bin/bt.sh upd&&eww update BTBSHOW=true" : ""} 
+                       :onhoverlost "fish widgets/bt/bt-close& disown"
+                       :timeout "16s" 
+                
+                (box  :orientation "v" :spacing 4 :space-evenly false :vexpand false :valign "start" :halign "start"
+                    (box :class "bt_box" :orientation "h" :spacing 0 :space-evenly false :vexpand false :valign "start" :halign "center"
+                        (overlay
+                        (label :class "${bt_status.power ? "bt_icont" : "bt_iconf"}" :text "󰂯") 
+                        (button :onclick "widgets/bt/upd.sh& disown")
+                        )
+                        (revealer :class "bt_bar" :reveal {BTBSHOW&&bt_status.power||bt_status.scanning||bt_status.discoverable||bt_status.pairable} :transition "slideright"
+                            (btbuttons)
+                        )
+                        (for dev in bt_connected
+                            (box  :class "bt_box" :spacing 2 :space-evenly false
+                            
+                            (circular-progress :value {dev.battery} :thickness 4 :class "bt_perc-${dev.battery < 20 ? "b" :
+                                                "g" }" :tooltip "${dev.battery}%" :visible {dev.hasBattery}
+                                                    
+                            ) 
+                            (label :class '${dev.icon=="phone" ? "bt_mob_icon" :""}' :halign "start" :text '${dev.icon=="phone" ? "" :""}' )
+                            ;(label  :class 'bt_perc${dev.battery>20 ? '-g' : '-b'}' :halign "start" :text '${dev.connected ?  dev.battery+"%" : ""}' )
+                            )   
+                        )
+                    )
+                    (box :visible BTEX :halign "center" :valign "center" :orientation "v" :spacing 0  :space-evenly "false"
+                    (revealer :transition "slideright" :reveal BTEXX
+                        (btdevices)
+                    )
+                    )
+                )
+    )
+)   
+    ))
+(defwidget btbuttons []
+
+(box :class "padding_box" :orientation "h" :spacing 4 :space-evenly false :vexpand false :valign "start" :halign "start"
+                (overlay
+                    (label :class "${bt_status.scanning ? "bbutton_st" : "bbutton_sf"}" :text "${bt_search ? "" : "󰑓"}")
+                    (button :timeout "16s" :onclick "widgets/bin/bt.sh toggle scan&&sleep 1&&widgets/bin/bt.sh upd")
+                )
+                (overlay
+                    (label :class "${bt_status.discoverable ? "bbutton_vt" : "bbutton_vf"}" :text "${bt_status.discoverable ? "󰈈" : "󰈉"}")
+                    (button :timeout "16s" :onclick "widgets/bin/bt.sh toggle discover&&widgets/bin/bt.sh upd")
+                )
+                (overlay
+                    (label :class "${bt_status.pairable  ? "bbutton_ct" : "bbutton_cf"}" :text "󰌹")
+                    (button :timeout "16s" :onclick "widgets/bin/bt.sh toggle pair&&widgets/bin/bt.sh upd")
+                )
+            )
+)
+(defwidget btdevices []
+(eventbox  :onhover {bt_status.power ? "widgets/bin/bt.sh upd" : ""} 
+(box :orientation "v" :space-evenly false :halign "center" :class "btw_box"
+                (for dev in bt_devices
+                    (box  :orientation "h" :spacing 4 :space-evenly false :vexpand false :valign "start" :halign "start"
+                    
+                        
+                            (box :class "btw_device_box" :orientation "h" :space-evenly false :spacing 10 :hexpand true
+                                    (label  :class 'devname${dev.paired  ? '-active' : ""}' :halign "start" :text "${dev.name}" :limit-width 10)
+                                    (overlay
+                                        (label :class 'devname${dev.connected ? '-active' : ""}' :text "󰂱")
+                                        (button :timeout "16s" :onclick '${dev.connected ? 'bluetoothctl disconnect ${dev.mac}' : 'bluetoothctl connect ${dev.mac}'}&&widgets/bin/bt.sh upd')
+                                    )
+                                    (overlay
+                                        (label :class 'devname${dev.paired  ? '-active' : ""}' :text  "")
+                                        (button :timeout "16s" :onclick '${dev.paired ? 'bluetoothctl remove ${dev.mac}' : 'bluetoothctl pair ${dev.mac}'}&&widgets/bin/bt.sh upd')
+                                    )
+
+
+                                    (overlay
+                                        (label :class 'devname${dev.trusted ? '-active' : ""}' :text '󰒘')
+                                        (button :timeout "16s" :onclick '${dev.trusted ? "bluetoothctl untrust ${dev.mac}" : 'bluetoothctl trust ${dev.mac}'}&&widgets/bin/bt.sh upd'  )
+                                    )
+                                    (overlay
+                                        (label :class 'devname${dev.blocked ? '-active' : ""}' :text "󰂭'")
+                                        (button :timeout "16s" :onclick '${dev.blocked ? "bluetoothctl unblock ${dev.mac}" : 'bluetoothctl block ${dev.mac}'}&&widgets/bin/bt.sh upd'  )
+
+                                    )
+
+                                
+                                    (button :halign "end" :class "button" :timeout "16s" :onclick "bluetoothctl remove ${dev.mac}; widgets/bin/bt.sh upd"  "󰅖")
+                                    
+                                    
+                                    
+                            )
+    
+                        )
+                    )   
+                )
+    )
+)
+ 

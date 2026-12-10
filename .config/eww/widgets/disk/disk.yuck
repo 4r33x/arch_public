@@ -1,0 +1,16 @@
+(defwidget disk[] 	
+	(box :class "disk"  :orientation "h" :spacing 5 :space-evenly "false" :valign "start"
+		(label 
+		:halign "center"
+		:valign "center"
+		:class "disk-icon"  
+		:wrap "false"  
+		:text "󰨣")
+		(label 
+		:halign "center" 
+		:valign "center" 
+		:wrap "false"  
+		:text "${round(EWW_DISK["/"].used*100/EWW_DISK["/"].total,0)}%")
+		;:text "󰨣 ${round(EWW_DISK.used_perc
+	)
+)

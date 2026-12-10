@@ -1,0 +1,24 @@
+(defpoll VOL :interval "1s" `fish widgets/sound/vol.fish`)
+(defvar VOLR "false")
+(defwidget sound[] 	
+	(eventbox :onhoverlost "eww update VOLR=false"
+	(box :orientation "v" :valign "start" :spacing 0 :space-evenly "false" 
+	(eventbox :onclick "sh widgets/sound/sound-gui" :onhover "eww update VOLR=true"
+		(label :class "sound-vol"  :halign "center" :wrap "false"  :text "󰕾 ${round(VOL,0)}%")
+	)
+	(box :orientation "h" :valign "start" :spacing 0 :space-evenly "false" :halign "center"
+		(revealer :class "vol_bar" :transition "slidedown" :reveal VOLR  
+			(scale  
+				:value VOL
+				:height 100
+				:orientation "v"
+				:flipped false
+				:max 151
+				:min 0
+				:onchange "fish widgets/sound/sound.fish {}"
+			)
+		)
+)
+	)
+)
+)

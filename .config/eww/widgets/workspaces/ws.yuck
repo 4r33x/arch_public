@@ -1,0 +1,27 @@
+(deflisten vworkspaces
+  :initial "[]"
+  "widgets/workspaces/workspaces")
+
+
+(defwidget workspaces []
+  (eventbox :onscroll "hyprctl dispatch workspace `echo {} | sed 's/up/+/\' | sed 's/down/-/'`1"
+    (box :valign "start" :orientation "h" :class "workspaces" :halign "center" :spacing 0 :space-evenly false
+      (for i in vworkspaces
+        (overlay :halign "center"
+          (box :spacing 0 :halign "center" :space-evenly false
+            (label :class "${i.label_class}" :text "${i.name}" :halign "center"    ))
+          (button
+            :onclick "${i.action}"
+            :class  "wsbutton"
+            :halign "center"
+            :hexpand true
+            :vexpand true
+            ;"${i.name}"
+          ))))))
+
+(defwidget tray []
+  (eventbox
+    (box :valign "start" :orientation "h" :class "workspaces" :halign "center" :spacing 0 :space-evenly false
+    (systray :icon-size 12 :orientation "h") 
+  )))
+

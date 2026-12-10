@@ -1,0 +1,153 @@
+#!/usr/bin/env python3
+
+import json
+import os
+import shlex
+import socket
+import subprocess
+import time
+from pathlib import Path
+
+
+TRACKED_EVENTS = {
+    "activespecial",
+    "activespecialv2",
+    "configreloaded",
+    "createworkspace",
+    "createworkspacev2",
+    "destroyworkspace",
+    "destroyworkspacev2",
+    "focusedmon",
+    "monitoradded",
+    "monitoraddedv2",
+    "monitorremoved",
+    "moveworkspace",
+    "moveworkspacev2",
+    "workspace",
+    "workspacev2",
+}
+
+
+def hyprctl(command):
+    result = subprocess.run(
+        ["hyprctl", "-j", command],
+        check=True,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.DEVNULL,
+        text=True,
+    )
+    return json.loads(result.stdout)
+
+
+def workspace_snapshot():
+    monitors = hyprctl("monitors")
+    if not monitors:
+        return []
+
+    monitor = monitors[0]
+    monitor_name = monitor["name"]
+    active_address = monitor.get("activeWorkspace", {}).get("address")
+    special_address = monitor.get("specialWorkspace", {}).get("address")
+    snapshot = []
+
+    for workspace in hyprctl("workspaces"):
+        if workspace.get("monitor") != monitor_name:
+            continue
+
+        address = workspace.get("address")
+        if not address:
+            continue
+
+        workspace_type = workspace.get("type", "normal")
+        workspace_id = workspace.get("id")
+
+        if workspace_type == "special":
+            if address != special_address:
+                continue
+
+            special_name = address.removeprefix("special:")
+            label = workspace.get("name", address).removeprefix("special:")
+            special_name_lua = json.dumps(special_name, ensure_ascii=False)
+            action = shlex.join(
+                [
+                    "hyprctl",
+                    "dispatch",
+                    f"hl.dsp.workspace.toggle_special({special_name_lua})",
+                ]
+            )
+            sort_key = (1, 0, label)
+            is_active = True
+        else:
+            label = workspace.get("name", address)
+            address_lua = json.dumps(address, ensure_ascii=False)
+            action = shlex.join(
+                [
+                    "hyprctl",
+                    "dispatch",
+                    f"hl.dsp.focus({{ workspace = {address_lua} }})",
+                ]
+            )
+            sort_key = (
+                (0, 0, workspace_id)
+                if workspace_id is not None
+                else (0, 1, label)
+            )
+            is_active = not special_address and address == active_address
+
+        snapshot.append(
+            (
+                sort_key,
+                {
+                    "id": address,
+                    "name": label,
+                    "label_class": (
+                        "wslabel workspace-active"
+                        if is_active
+                        else "wslabel"
+                    ),
+                    "action": action,
+                },
+            )
+        )
+
+    return [
+        workspace
+        for _, workspace in sorted(snapshot, key=lambda entry: entry[0])
+    ]
+
+
+def emit_if_changed(previous):
+    current = json.dumps(workspace_snapshot(), separators=(",", ":"))
+    if current != previous:
+        print(current, flush=True)
+    return current
+
+
+def event_socket_path():
+    signature = os.environ["HYPRLAND_INSTANCE_SIGNATURE"]
+    runtime_dir = Path(
+        os.environ.get("XDG_RUNTIME_DIR", f"/run/user/{os.getuid()}")
+    )
+    return runtime_dir / "hypr" / signature / ".socket2.sock"
+
+
+def main():
+    previous = ""
+
+    while True:
+        try:
+            previous = emit_if_changed(previous)
+
+            with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as event_socket:
+                event_socket.connect(str(event_socket_path()))
+                with event_socket.makefile("r") as events:
+                    for event in events:
+                        event_name = event.partition(">>")[0]
+                        if event_name in TRACKED_EVENTS:
+                            previous = emit_if_changed(previous)
+        except (KeyError, OSError, subprocess.SubprocessError, json.JSONDecodeError):
+            time.sleep(1)
+
+
+if __name__ == "__main__":
+    main()

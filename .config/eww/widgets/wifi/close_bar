@@ -1,0 +1,5 @@
+#!/bin/bash
+eww update WIFIEXXX=false
+eww update WIFIEX=false
+sleep 0.2
+eww update WIFIEXX=false

@@ -1,0 +1,4 @@
+eww update BTEX=true    
+sleep 0.2
+eww update BTEXX=true
+sh widgets/bin/bt.sh upd
